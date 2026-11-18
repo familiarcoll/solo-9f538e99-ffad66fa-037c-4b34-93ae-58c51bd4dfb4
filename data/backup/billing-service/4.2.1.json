@@ -1,0 +1,11 @@
+{
+  "artifact": "billing-service",
+  "version": "4.2.1",
+  "digest": "sha256:9e8d7c6b5a4938271605f4e3d2c1b0a99887766554433221100ffeeddccbbaa",
+  "published_at": "2026-11-14T06:55:12Z",
+  "status": "published",
+  "labels": {
+    "channel": "stable",
+    "runtime": "go-1.23"
+  }
+}

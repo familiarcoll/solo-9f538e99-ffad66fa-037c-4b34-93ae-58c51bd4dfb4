@@ -1,0 +1,11 @@
+{
+  "artifact": "frontend-shell",
+  "version": "5.7.2",
+  "digest": "sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "published_at": "2026-11-10T10:00:00Z",
+  "status": "published",
+  "labels": {
+    "channel": "stable",
+    "runtime": "static"
+  }
+}

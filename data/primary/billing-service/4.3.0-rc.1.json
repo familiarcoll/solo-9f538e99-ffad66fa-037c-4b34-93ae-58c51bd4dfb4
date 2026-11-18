@@ -1,0 +1,11 @@
+{
+  "artifact": "billing-service",
+  "version": "4.3.0-rc.1",
+  "digest": "sha256:aa00bb11cc22dd33ee44ff5566778899aabbccddeeff00112233445566778899",
+  "published_at": "2026-11-17T20:12:00Z",
+  "status": "candidate",
+  "labels": {
+    "channel": "canary",
+    "runtime": "go-1.23"
+  }
+}

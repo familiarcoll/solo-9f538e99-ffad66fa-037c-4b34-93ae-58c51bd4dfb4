@@ -1,0 +1,19 @@
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PORT=8001
+
+WORKDIR /srv
+
+RUN pip install \
+        fastapi==0.115.6 \
+        uvicorn[standard]==0.34.0
+
+COPY replica /srv/replica
+
+EXPOSE 8001
+
+CMD ["sh", "-c", "exec uvicorn replica.app:app --host 0.0.0.0 --port ${PORT} --no-access-log"]

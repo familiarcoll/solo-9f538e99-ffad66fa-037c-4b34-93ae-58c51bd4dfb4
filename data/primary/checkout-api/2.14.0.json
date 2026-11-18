@@ -1,0 +1,11 @@
+{
+  "artifact": "checkout-api",
+  "version": "2.14.0",
+  "digest": "sha256:0f4e2a7d9c3b18a645f0d7e8b1c2a3d4e5f60718293a4b5c6d7e8f90a1b2c3d4",
+  "published_at": "2026-11-12T09:41:07Z",
+  "status": "published",
+  "labels": {
+    "channel": "stable",
+    "runtime": "jvm-21"
+  }
+}

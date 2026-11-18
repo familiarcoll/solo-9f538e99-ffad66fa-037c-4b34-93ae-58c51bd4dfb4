@@ -1,0 +1,87 @@
+name: artifact-gateway
+
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: artifact-gateway:local
+    environment:
+      PRIMARY_URL: http://primary:8001
+      BACKUP_URL: http://backup:8002
+      HEDGE_DELAY_MS: ${HEDGE_DELAY_MS:-150}
+      TOTAL_BUDGET_MS: ${TOTAL_BUDGET_MS:-600}
+      MAX_UPSTREAM_INFLIGHT: ${MAX_UPSTREAM_INFLIGHT:-4}
+    ports:
+      - "${GATEWAY_PORT:-8000}:8000"
+    depends_on:
+      primary:
+        condition: service_healthy
+      backup:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - |
+          import urllib.request
+          urllib.request.urlopen("http://127.0.0.1:8000/healthz", timeout=2)
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+    restart: unless-stopped
+
+  primary:
+    build:
+      context: .
+      dockerfile: Dockerfile.replica
+    image: artifact-replica:local
+    environment:
+      REPLICA_NAME: primary
+      DATA_ROOT: /data
+    volumes:
+      - ./data/primary:/data:ro
+    ports:
+      - "${PRIMARY_PORT:-8001}:8001"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - |
+          import urllib.request
+          urllib.request.urlopen("http://127.0.0.1:8001/healthz", timeout=2)
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 3s
+    restart: unless-stopped
+
+  backup:
+    build:
+      context: .
+      dockerfile: Dockerfile.replica
+    image: artifact-replica:local
+    environment:
+      REPLICA_NAME: backup
+      DATA_ROOT: /data
+      PORT: "8002"
+    volumes:
+      - ./data/backup:/data:ro
+    ports:
+      - "${BACKUP_PORT:-8002}:8002"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - |
+          import urllib.request
+          urllib.request.urlopen("http://127.0.0.1:8002/healthz", timeout=2)
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 3s
+    restart: unless-stopped

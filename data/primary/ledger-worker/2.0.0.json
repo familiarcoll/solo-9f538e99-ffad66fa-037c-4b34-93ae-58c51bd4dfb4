@@ -1,0 +1,11 @@
+{
+  "artifact": "ledger-worker",
+  "version": "2.0.0",
+  "digest": "sha256:ffeeddccbbaa99887766554433221100ffeeddccbbaa998877665544332211",
+  "published_at": "2026-11-15T08:30:51Z",
+  "status": "published",
+  "labels": {
+    "channel": "stable",
+    "runtime": "python-3.12"
+  }
+}
